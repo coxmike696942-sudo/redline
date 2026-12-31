@@ -74,8 +74,21 @@ function panel(news) {
     const gained = game.count(me) - game.begun;
     const end = game.count(me) === 0 ? 'Your country has fallen.' : gained > 0 ? `Thirty days end with ${gained} provinces gained.` : gained < 0 ? `Thirty days end with ${-gained} provinces lost.` : 'Thirty days end where they began.';
     news = `${news} ${end}`;
+    if (!game.kept) { game.kept = true; keepRecord(gained); }
   }
   $('#said').textContent = news;
+}
+
+// a finished campaign goes into the service record of a player who is signed in
+async function keepRecord(gained) {
+  const done = game, line = el('span', { textContent: '' });
+  try {
+    const { keep } = await import('./record.js');
+    const kept = await keep({ country: world.countries[game.me][0], union_name: game.name?.name || null, gained, held: game.count(game.me) });
+    if (kept) line.textContent = ' It is in your service record.';
+    else line.append(' ', el('a', { href: '/signin', textContent: 'Sign in' }), ' to keep a record of your next one.');
+  } catch { line.textContent = ' It could not be added to your service record.'; }
+  if (game === done) $('#said').append(line);
 }
 
 function strike(i) {
@@ -172,6 +185,8 @@ async function startMap() {
   };
   $('#who').onfocus = e => e.target.select();
   $('#who').oninput = e => facts(byName(e.target.value));
+  const favourite = world.countries.find(c => c[0] === localStorage.getItem('redline-home'));
+  if (favourite) $('#who').value = favourite[1];
   facts(byName($('#who').value));
   $('#lead').disabled = false;
   $('#quit').onclick = quit;

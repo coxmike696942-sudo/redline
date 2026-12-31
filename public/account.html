@@ -27,41 +27,62 @@
 </header>
 
 <main class="chart">
-  <section class="order pass">
-    <p id="loading" role="status">Opening your account…</p>
-    <div id="pass" hidden>
-      <div class="bearer">
-        <div class="frame"><img id="picture" alt="" referrerpolicy="no-referrer"></div>
-        <div>
-          <h1 id="title"></h1>
-          <dl>
-            <div><dt>Joined</dt><dd id="since"></dd></div>
-            <div><dt>Email</dt><dd id="email"></dd></div>
-          </dl>
-        </div>
-      </div>
+  <p id="loading" class="order" role="status">Opening your account…</p>
+  <div id="dash" class="dash" hidden>
+    <h1 class="unseen">Your account</h1>
+    <aside>
+      <canvas id="card" width="1000" height="600" role="img"></canvas>
+      <button type="button" id="picture">Save card as a picture</button>
+    </aside>
+
+    <section class="paper">
+      <h2>Your card</h2>
       <form id="profile">
-        <div>
-          <label for="name">Display name</label>
-          <input id="name" required minlength="2" maxlength="32" autocomplete="nickname" spellcheck="false">
-        </div>
-        <div>
-          <label for="avatar">Avatar</label>
-          <select id="avatar"></select>
-        </div>
-        <button id="save" class="red">Save changes</button>
+        <div><label for="name">Display name</label><input id="name" name="name" required minlength="2" maxlength="32" autocomplete="nickname" spellcheck="false"></div>
+        <div><label for="motto">Motto</label><input id="motto" name="motto" maxlength="60" autocomplete="off"></div>
+        <div><label for="avatar">Picture</label><select id="avatar" name="avatar"></select></div>
+        <div><label for="home">Home country</label><select id="home" name="home"></select><p class="small">The front page starts your campaign with it.</p></div>
+        <fieldset><legend>Colour</legend><div id="colours" class="picks swatches"></div></fieldset>
+        <fieldset><legend>Pattern</legend><div id="patterns" class="picks"></div></fieldset>
+        <div class="row"><button id="save" class="red">Save changes</button><p id="said" role="status"></p></div>
       </form>
-      <p id="said" role="status"></p>
-      <div class="row end">
+    </section>
+
+    <section class="paper">
+      <h2>Service record</h2>
+      <p id="rank" class="grade"></p>
+      <p id="none">No campaigns yet. <a href="/">Fight thirty days on the map</a> while signed in and the result is kept here.</p>
+      <div id="fought" hidden>
+        <dl id="facts" class="facts"></dl>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Nation</th><th scope="col">Gained</th><th scope="col">Held</th><th scope="col">Date</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="paper">
+      <h2>Signing in</h2>
+      <p id="since"></p>
+      <ul id="ways" class="ways"></ul>
+      <p id="spare" class="small">A lost password cannot be sent to you. Connect one of these as a second way in.</p>
+      <form id="change" hidden>
+        <div><label for="old">Present password</label><input id="old" type="password" autocomplete="current-password" required></div>
+        <div><label for="new">New password</label><input id="new" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+        <button>Change password</button>
+      </form>
+      <p id="saidWays" role="status"></p>
+      <div class="row leave">
         <button type="button" id="signout">Sign out</button>
+        <button type="button" id="everywhere">Sign out on every device</button>
         <button type="button" id="delete" class="plain">Delete account</button>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
   <dialog id="sure" aria-labelledby="sureTitle">
     <form method="dialog">
       <h2 id="sureTitle">Delete your account?</h2>
-      <p>Your display name, avatar and sign-in are removed for good. This cannot be undone.</p>
+      <p>Your card, service record and sign-in are removed for good. This cannot be undone.</p>
       <div class="row">
         <button value="keep" autofocus>Keep account</button>
         <button value="delete" class="red">Delete account</button>

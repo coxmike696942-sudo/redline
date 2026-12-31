@@ -9,3 +9,4 @@ supabase/.branches/
 .firebaserc
 firebase.json
 .gdignore
+public/update/

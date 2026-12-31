@@ -6,7 +6,7 @@
     "start": "node tools/serve.mjs",
     "test": "node tools/test.mjs",
     "vendor": "node tools/vendor.mjs",
-    "deploy": "wrangler pages deploy public --project-name redline-strategy --branch main"
+    "deploy": "node tools/deploy.mjs"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.121.0",

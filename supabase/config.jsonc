@@ -8,6 +8,9 @@
     "site_url": "https://redline-strategy.pages.dev",
     "additional_redirect_urls": ["https://redline-strategy.pages.dev/account", "http://localhost:5178/account"],
     "enable_anonymous_sign_ins": false,
-    "email": { "enabled": false }
+    "enable_manual_linking": true,
+    "minimum_password_length": 8,
+    // "email" is the username and password sign-in: no mail is ever sent, see migrations/
+    "email": { "enabled": true, "enable_confirmations": false }
   }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in to Redline</title>
-<meta name="description" content="Sign in to Redline with Google or Discord.">
+<meta name="description" content="Sign in to Redline with Google, Discord or a username.">
 <meta name="theme-color" content="#16222b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,13 +28,28 @@
 <main class="chart">
   <section class="order">
     <h1>Report in</h1>
-    <p class="lead">Use an account you already have. There is no new password to remember.</p>
+    <p class="lead">Keep a record of your campaigns and a card of your own.</p>
     <div class="providers">
       <button type="button" class="wide" data-provider="google" data-name="Google" disabled>Continue with Google</button>
       <button type="button" class="wide blue" data-provider="discord" data-name="Discord" disabled>Continue with Discord</button>
+      <p id="soon" class="small" hidden>A greyed-out button is not open yet.</p>
     </div>
+    <form id="form" novalidate>
+      <h2>Or use a username</h2>
+      <div class="either" role="group" aria-label="What to do">
+        <button type="button" id="modeIn" aria-pressed="true">I have an account</button>
+        <button type="button" id="modeNew" aria-pressed="false">I am new</button>
+      </div>
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="72">
+      <label class="tick"><input id="show" type="checkbox"> Show password</label>
+      <p id="rules" class="small" hidden>3 to 20 letters, digits or underscores, and a password of 8 characters or more. There is no email, so a lost password cannot be sent to you: connect Google or Discord afterwards as a second way in.</p>
+      <button id="go" class="red wide">Sign in</button>
+    </form>
     <p id="said" role="status"></p>
-    <p class="small">Redline receives your name, email address and picture. Only you can see them here. <a href="/privacy">What is kept, and how to delete it</a></p>
+    <p class="small"><a href="/privacy">What Redline keeps, and how to delete it</a></p>
     <noscript><p>Signing in needs JavaScript.</p></noscript>
   </section>
 </main>
