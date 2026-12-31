@@ -1,6 +1,7 @@
 import { WarMap, inflate, W, H } from './map.js';
 import { Campaign, DAYS } from './campaign.js';
 import { Globe } from './globe.js';
+import { again, calm, clamp, ease, pins, part, scene, year } from './motion.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -198,6 +199,7 @@ function choose(c, turn = true) {
   if (document.activeElement !== $('#who')) $('#who').value = name;
   $('#findNote').textContent = `${people(pop)} people. ${next.length ? `${COUNT[next.length] || next.length} neighbour${next.length === 1 ? '' : 's'}.` : 'Sea on every side.'}`;
   $('#bigFlag').src = flagOf(c);
+  $('#seats img').src = flagOf(c);
   $('#yourTitle').textContent = `So, you’re running ${us}.`;
   $('#yourFacts').textContent = `${people(pop)} people live there, in ${n === 1 ? 'a single province' : n + ' provinces'}, and between them they make ${money(gdp)} a year.${seat ? ` Your capital is ${seat}${seat.endsWith('.') ? '' : '.'} Lose it along with most of your people, and it’s over.` : ''}`;
   $('#yourBorders').textContent = !next.length ? 'You don’t share a land border with anyone. Whoever wants your land has to cross the water to get it, and so do you.'
@@ -205,7 +207,9 @@ function choose(c, turn = true) {
     : `${COUNT[next.length] || next.length} countries touch yours. Some will want to trade. Others are waiting for your army to be busy somewhere else.`;
   $('#next').replaceChildren(...next.map(o => el('li', {}, el('button', { type: 'button', title: `Run ${called(o)} instead`, onclick: () => choose(o) }, el('img', { src: flagOf(o), alt: '', width: 30, height: 20 }), world.countries[o][1]))));
   $('#begin').textContent = `Start as ${us}`;
-  land($('#shape'), new Set([c]), { fill: '#ff4632' });
+  spot = land($('#shape'), new Set([c]), { fill: '#ff4632' });
+  if (landed) { cut($('#shape')); cut($('#bigFlag'), 450); }
+  again();
   $('#shape').setAttribute('aria-label', `The shape of ${us}`);
   const mine = world.forms.filter(f => f.members.includes(code));
   $('#unionNote').textContent = mine.length ? `There’s one here for ${us}: ${mine.map(f => f.name).join(' or ')}. Take all the land it needs and you can declare it, and your name on the map changes for good.` : 'Take all the land one of these needs and you can declare it. Your name on the map changes for good.';
@@ -217,8 +221,8 @@ const rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
 
 // some countries cut out of the map, with a thick red border and the land around them in shadow
 function land(cv, members, { fill }) {
-  const box = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5);
-  if (cv.id === 'shape') { cv.width = Math.max(300, box.width * k); cv.height = Math.max(300, box.height * k); }
+  const k = Math.min(devicePixelRatio || 1, 1.5);
+  if (cv.id === 'shape') { cv.width = Math.max(300, cv.offsetWidth * k); cv.height = Math.max(300, cv.offsetHeight * k); }
   const w = cv.width, h = cv.height, g = cv.getContext('2d', { willReadFrequently: true }), list = world.provs.filter(p => p && members.has(p[1]));
   let mid = list.reduce((a, p) => a + p[2] * (p[4] || 1), 0) / list.reduce((a, p) => a + (p[4] || 1), 0);
   const turn = p => p[2] - Math.round((p[2] - mid) / W) * W;       // countries that cross the date line
@@ -255,7 +259,54 @@ function land(cv, members, { fill }) {
     d[o + 3] = 255;
   }
   g.putImageData(out, 0, 0);
+  return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, s: s * w / (cv.offsetWidth || w) };       // the middle, and map pixels to one on the screen
 }
+// a new picture is cut in along the logo's diagonal
+function cut(what, ms = 750) {
+  if (!calm.matches) what.animate([{ clipPath: 'polygon(0 0, 0 0, -40% 100%, -40% 100%)' }, { clipPath: 'polygon(0 0, 140% 0, 100% 100%, -40% 100%)' }], { duration: ms, easing: 'cubic-bezier(.7, 0, .2, 1)' });
+}
+
+/* ---------- what scrolling does ---------- */
+
+let spot, landed = false, seen = true;
+const resting = () => globe?.sleep(!seen || (pins.matches && landed));
+
+// from the poster, down through the planet, onto the chosen country
+function fall(p) {
+  const on = pins.matches, k = on ? ease(part(p, .04, .66)) : 0, shape = $('#shape'), look = (e, o) => Object.assign(e.style, on ? o : Object.fromEntries(Object.keys(o).map(n => [n, ''])));
+  $('#top h1').childNodes.forEach((s, i) => look(s, { transform: `translate(${(i - 2.4) * k * 55}%, ${-k * (60 + (i % 3) * 45)}%)` }));
+  const out = part(p, .03, .2);
+  look($('.open'), { transform: `translateX(${-ease(out) * 130}%)`, visibility: out < 1 ? 'visible' : 'hidden' });
+  look($('#find'), { transform: `translateY(${ease(out) * 150}%)`, visibility: out < 1 ? 'visible' : 'hidden' });
+  look($('#dusk'), { opacity: part(p, .3, .58) });
+  look($('#globe'), { opacity: globe ? 1 - part(p, .66, .76) : 0, pointerEvents: p > .03 ? 'none' : '' });
+  look(shape, { opacity: part(p, .62, .7) });
+  const words = $('#your > div');
+  [...words.children].forEach((e, i) => { const t = 1 - (1 - part(p, .7 + i * .035, .84 + i * .035)) ** 3; look(e, { opacity: t, transform: `translateX(${(1 - t) * 3.5}rem)` }); });
+  look($('#your'), { visibility: p > .6 ? 'visible' : 'hidden' });
+  const there = p > .8; if (there !== landed) { landed = there; } resting();
+  if (globe) {
+    const lat = spot && globe._latLon(spot.x, spot.y);
+    globe.dive(k, spot && { x: shape.offsetLeft + shape.offsetWidth / 2, y: shape.offsetTop + shape.offsetHeight / 2, r: Math.min(16000, W / (Math.PI * 2) / (spot.s * Math.cos(lat[0]))), lon: lat[1], lat: lat[0] });
+  }
+}
+
+function motion() {
+  scene($('#dive'), 'pin', fall);
+  // the war map opens like a shutter
+  scene($('#try'), 'enter', p => { const k = 1 - ease(part(p, .15, .95)); $('#try').style.clipPath = pins.matches && k > 0 ? `polygon(${k * 26}% ${k * 16}%, ${100 - k * 8}% ${k * 4}%, ${100 - k * 26}% ${100 - k * 30}%, ${k * 8}% ${100 - k * 12}%)` : ''; });
+  // the colour of the last section is wiped off the next one
+  for (const s of document.querySelectorAll('[data-wipe]')) scene(s, 'enter', p => s.style.setProperty('--wipe', (1 - ease(part(p, .1, .8))) * 100 + '%'));
+  // friends take their seats one by one
+  $('#seats').replaceChildren(...['', 'JPN', 'DEU', 'TUR', 'IND', 'MEX', 'KOR', 'NGA', 'FRA'].map(c => el('li', {}, el('img', { src: c ? `/flags/${c}.webp` : $('#bigFlag').src, alt: '', width: 120, height: 80 }))));
+  scene($('#seats'), 'enter', p => [...$('#seats').children].forEach((li, i) => li.classList.toggle('in', p > .14 + i * .035)));
+  scene($('.giant'), 'rise', p => $('.giant').childNodes.forEach((s, i) => { s.style.transform = calm.matches ? '' : `translateY(${(1 - ease(part(p, .1 + i * .07, .5 + i * .07))) * 100}%)`; }));
+  // messages come off the printer
+  if (!calm.matches) $('#desk article').style.visibility = 'hidden';
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); print(); } }, { threshold: .4 }).observe($('#desk article'));
+  year($('#year'), $('#call'));
+}
+const print = () => { $('#desk article').style.visibility = ''; if (!calm.matches) $('#desk article').animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1100, easing: 'steps(16)' }); };
 function blur(from, w, h, r) {
   let a = from, b = new Float32Array(w * h);
   a = Float32Array.from(a);
@@ -275,9 +326,9 @@ async function start() {
   const favourite = world.countries.findIndex(c => c[0] === localStorage.getItem('redline-home'));
   const first = favourite >= 0 ? favourite : byName('Brazil');
   try {
-    globe = new Globe($('#globe'), world, ids, relief, (w, h) => (narrow.matches ? { x: w * .5, y: h * .66, r: Math.min(w * .62, h * .36) } : { x: w * .665, y: h * .73, r: Math.min(h * .56, w * .33) }));
+    globe = new Globe($('#globe'), world, ids, relief, (w, h) => (narrow.matches ? { x: w * .5, y: h * .7, r: Math.min(w * .52, h * .29) } : { x: w * .69, y: h * .72, r: Math.min(h * .55, w * .32) }));
     globe.on('pick', c => choose(c, false)).on('hover', (c, x, y) => { const t = $('#tag'); t.hidden = !(c >= 0); if (c >= 0) { t.textContent = world.countries[c][1]; t.style.translate = `${Math.min(x + 14, innerWidth - 180)}px ${y + 14}px`; } });
-    new IntersectionObserver(([e]) => globe.sleep(!e.isIntersecting)).observe($('#top'));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; resting(); }).observe($('#dive'));
   } catch (e) { console.warn(e); $('#findNote').textContent = 'This browser can’t draw the globe, but you can still type a country.'; }
   choose(first);
   if (globe) { const g = globe.goal; if (g) { globe.lon = g[0] - .9; globe.lat = g[1]; } }
@@ -287,7 +338,7 @@ async function start() {
   $('#who').onblur = e => { e.target.value = world.countries[chosen][1]; };
   $('#find').onsubmit = e => { e.preventDefault(); if (byName($('#who').value) < 0) $('#findNote').textContent = 'There’s no country by that name on the map. Try the list, or click one.'; else $('#yours').scrollIntoView(); };
   let wide = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; land($('#shape'), new Set([chosen]), { fill: '#ff4632' }); } });
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; spot = land($('#shape'), new Set([chosen]), { fill: '#ff4632' }); again(); } });
   dispatches();
   $('#lead').disabled = false;
   $('#lead').onclick = async () => { await mapReady; lead(shown); };
@@ -307,6 +358,7 @@ const modText = mods => mods.map(([fx, days]) => Object.entries(fx).map(([k, v])
 function showUnion(f) {
   shown = f;
   land($('#unionMap'), new Set(f.members.map(code => world.countries.findIndex(c => c[0] === code))), { fill: f.color });
+  cut($('#unionMap'));
   $('#lead').textContent = `Try to build ${f.name}`;
   $('#uName').textContent = f.name;
   $('#uAbout').textContent = f.about;
@@ -373,7 +425,7 @@ function arsenal() {
   const near = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return;
     near.disconnect();
-    try { const { Viewer } = await import('./viewer.js'); viewer = new Viewer($('#model')); load(); }
+    try { const { Viewer } = await import('./viewer.js'); viewer = new Viewer($('#model')); load(); scene($('#arsenal'), 'pass', p => viewer.pose(calm.matches ? .5 : p)); }
     catch (err) { console.warn(err); note.textContent = 'This browser can’t show 3D models.'; }
   }, { rootMargin: '400px' });
   near.observe($('#arsenal'));
@@ -417,23 +469,39 @@ async function dispatches() {
       $('#evNext').hidden = false;
     } })));
   };
-  $('#evNext').onclick = next;
+  $('#evNext').onclick = () => { next(); print(); };
   next();
 }
 
 /* ---------- screens from the game ---------- */
 
 function folders() {
-  const buttons = [...$('#verbs').children];
-  for (const b of buttons) b.onclick = () => {
-    for (const other of buttons) other.ariaPressed = other === b;
-    const src = `/img/game-${b.dataset.view}.webp`;
-    $('#view').src = $('#viewLink').href = src;
-    $('#view').alt = `${b.textContent}: a screen from Redline`;
-    $('#viewText').textContent = b.dataset.text;
+  const buttons = [...$('#verbs').children], day = $('#day'), frame = $('#viewLink'), blade = $('.blade'), LAST = buttons.length - .1; let on = 0;
+  frame.append(...buttons.slice(1).map(b => el('img', { loading: 'lazy', src: `/img/game-${b.dataset.view}.webp`, width: 1600, height: 900, alt: '' })), blade);
+  const sheets = [...frame.querySelectorAll('img')];
+  const show = k => {
+    if (k === on) return; on = k; const b = buttons[k];
+    buttons.forEach((o, i) => { o.ariaPressed = i === k; });
+    frame.href = sheets[k].src; $('#viewText').textContent = b.dataset.text;
+    sheets.forEach((s, i) => { s.alt = i === k ? `${b.textContent}: a screen from Redline` : ''; });
   };
+  // every screen is cut in over the one before, with a red blade on the edge
+  const slice = at => {
+    let edge = -1;
+    sheets.forEach((s, i) => {
+      if (!i) return; const w = clamp((at - i + .4) / .4), x = 125 - ease(w) * 125;
+      s.style.clipPath = `polygon(${x}% 0, 125% 0, 100% 100%, ${x - 25}% 100%)`; s.style.visibility = w ? 'visible' : 'hidden'; if (w > 0 && w < 1) edge = x;
+    });
+    blade.style.clipPath = edge < 0 ? 'inset(0 0 0 100%)' : `polygon(${edge}% 0, ${edge + 1.6}% 0, ${edge - 23.4}% 100%, ${edge - 25}% 100%)`;
+  };
+  slice(0);
+  scene(day, 'pin', p => { if (pins.matches) { slice(p * LAST); show(Math.min(buttons.length - 1, Math.floor(p * LAST + .2))); } });
+  buttons.forEach((b, k) => { b.onclick = () => {
+    if (pins.matches) scrollTo({ top: day.getBoundingClientRect().top + scrollY + (k + .2) / LAST * (day.offsetHeight - innerHeight) }); else { slice(k); show(k); }
+  }; });
 }
 
+motion();
 folders();
 arsenal();
 start().catch(err => {

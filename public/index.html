@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff4632">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/RedlineMark.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,8 +33,11 @@
 </header>
 
 <main>
+<div id="dive" class="dive">
+<div class="view">
 <section id="top" class="hero">
-  <h1>Redline</h1>
+  <h1 aria-label="Redline"><span aria-hidden="true" style="--i:0">R</span><span aria-hidden="true" style="--i:1">e</span><span aria-hidden="true" style="--i:2">d</span><span aria-hidden="true" style="--i:3">l</span><span aria-hidden="true" style="--i:4">i</span><span aria-hidden="true" style="--i:5">n</span><span aria-hidden="true" style="--i:6">e</span></h1>
+  <div id="dusk"></div>
   <canvas id="globe" role="img" aria-label="The Earth. Drag to turn it, click a country to choose it."></canvas>
   <div id="tag" hidden></div>
   <div class="open">
@@ -49,7 +53,7 @@
   </form>
 </section>
 
-<section id="yours" class="yours">
+<section id="your" class="yours" aria-labelledby="yourTitle">
   <canvas id="shape" role="img" aria-label=""></canvas>
   <div>
     <img id="bigFlag" src="/flags/BRA.webp" alt="" width="120" height="80">
@@ -59,6 +63,9 @@
     <ul id="next" class="flags" aria-label="Neighbours. Choose one to switch to it."></ul>
   </div>
 </section>
+</div>
+<div id="yours" class="landing" tabindex="-1"></div>
+</div>
 
 <section id="try" class="stage" aria-label="Thirty days on the map">
   <canvas id="map" aria-label="Map of the world. Drag to move; the buttons at the side zoom."></canvas>
@@ -102,7 +109,8 @@
   </div>
 </section>
 
-<section id="day" class="day">
+<section id="day" data-wipe style="--was:#0d0b0b" class="day">
+<div class="view">
   <h2>War is the loud part. This is the rest of the job.</h2>
   <div class="reel">
     <div class="verbs" id="verbs" role="group" aria-label="Screens from the game">
@@ -115,13 +123,14 @@
       <button type="button" data-view="war" data-text="And when it does come to war, you move every division yourself. Hills, rivers and supply matter more than numbers." aria-pressed="false">Then go to war</button>
     </div>
     <figure>
-      <a id="viewLink" href="/img/game-economy.webp"><img id="view" src="/img/game-economy.webp" width="1600" height="900" loading="lazy" alt="Pay for it all: a screen from Redline"></a>
+      <a id="viewLink" href="/img/game-economy.webp"><img src="/img/game-economy.webp" width="1600" height="900" loading="lazy" alt="Pay for it all: a screen from Redline"><i class="blade" aria-hidden="true"></i></a>
       <figcaption id="viewText" aria-live="polite">Oil, grain, chips, steel. You dig it up, make it, or buy it from someone you’d rather not depend on.</figcaption>
     </figure>
   </div>
+</div>
 </section>
 
-<section id="arsenal" class="arsenal">
+<section id="arsenal" data-wipe style="--was:#cfd9da" class="arsenal">
   <div class="turntable"><canvas id="model" tabindex="0" role="img" aria-label="3D model. Left and right arrow keys turn it."></canvas><p id="modelNote" role="status"></p></div>
   <div class="rack">
     <h2>Your army won’t look like theirs</h2>
@@ -145,7 +154,7 @@
   </div>
 </section>
 
-<section id="unions" class="unions">
+<section id="unions" data-wipe style="--was:#e8c181" class="unions">
   <div class="top">
     <h2>Twelve countries that don’t exist yet</h2>
     <p id="unionNote">Take all the land one of these needs and you can declare it. Your name on the map changes for good.</p>
@@ -163,7 +172,7 @@
   </figure>
 </section>
 
-<section id="desk" class="desk-event">
+<section id="desk" data-wipe style="--was:#0d0b0b" class="desk-event">
   <h2>Oh, and this just came in.</h2>
   <article aria-live="polite">
     <p id="evFrom"></p>
@@ -175,8 +184,9 @@
   </article>
 </section>
 
-<section id="friends" class="friends">
+<section id="friends" data-wipe style="--was:#4a0d08" class="friends">
   <h2>It’s better with people you know</h2>
+  <ul id="seats" aria-hidden="true"></ul>
   <div>
     <p>One of you hosts and gets a code. Up to eight friends type it in, and everybody takes a country. There’s no server to rent. When somebody leaves, the computer runs their country until the game ends.</p>
     <p>You need an account to play online, so people can see who just invaded them. Sign in with Google or Discord, or make up a username. Playing alone never asks for one.</p>
@@ -184,11 +194,11 @@
   </div>
 </section>
 
-<section class="call">
+<section id="call" data-wipe style="--was:#f3ece0" class="call">
   <h2>It’s 1 January 2026.<br>Where do you start?</h2>
   <p>Redline runs on Windows 10 and 11. It’s still being worked on, so expect things to change.</p>
   <a class="btn" href="/download">Download for Windows</a>
-  <p class="giant" aria-hidden="true">Redline</p>
+  <p class="giant" aria-hidden="true"><span>R</span><span>e</span><span>d</span><span>l</span><span>i</span><span>n</span><span>e</span></p>
 </section>
 </main>
 
@@ -208,6 +218,7 @@
   </div>
   <p class="links"><a href="/download">Download</a> <a href="/signin">Sign in</a> <a href="/privacy">Privacy</a></p>
 </footer>
+<div id="year" class="year" aria-hidden="true"><ol><li><span>J</span>anuary</li><li><span>F</span>ebruary</li><li><span>M</span>arch</li><li><span>A</span>pril</li><li><span>M</span>ay</li><li><span>J</span>une</li><li><span>J</span>uly</li><li><span>A</span>ugust</li><li><span>S</span>eptember</li><li><span>O</span>ctober</li><li><span>N</span>ovember</li><li><span>D</span>ecember</li></ol><i></i><b>1 January</b></div>
 <noscript><p class="noscript">The globe and the map need JavaScript.</p></noscript>
 </body>
 </html>

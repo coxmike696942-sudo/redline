@@ -4,10 +4,9 @@ import { W, H } from './map.js';
 const FRAG = `#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D ids, relief, lut, lights;
-uniform vec2 rect, centre; uniform float radius, lon0, lat0; uniform float chosen, hover;
+uniform vec2 rect, centre; uniform float radius, lon0, lat0; uniform float chosen, hover; uniform vec3 SUN;
 out vec4 o;
 const float PI = 3.14159265;
-const vec3 SUN = vec3(-.72, .46, .52);
 int idAt(ivec2 p){ if (p.y < 0 || p.y >= ${H}) return 0; vec2 v = texelFetch(ids, ivec2(((p.x % ${W}) + ${W}) % ${W}, p.y), 0).rg * 255.; return int(v.x + .5) + 256 * int(v.y + .5); }
 float miller(float a){ return 1.25 * log(tan(PI / 4. + .4 * a)); }
 void main(){
@@ -64,7 +63,7 @@ export class Globe {
     gl.bindAttribLocation(prog, 0, 'a'); gl.linkProgram(prog); gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    this.u = Object.fromEntries(['rect', 'centre', 'radius', 'lon0', 'lat0', 'chosen', 'hover'].map(n => [n, gl.getUniformLocation(prog, n)]));
+    this.u = Object.fromEntries(['rect', 'centre', 'radius', 'lon0', 'lat0', 'chosen', 'hover', 'SUN'].map(n => [n, gl.getUniformLocation(prog, n)]));
     const tex = (unit, name, near) => {
       gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.uniform1i(gl.getUniformLocation(prog, name), unit);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, near ? gl.NEAREST : gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, near ? gl.NEAREST : gl.LINEAR);
@@ -79,6 +78,8 @@ export class Globe {
     tex(3, 'lights'); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, this._lights()); gl.generateMipmap(gl.TEXTURE_2D);
     this._hands(); new ResizeObserver(() => this.resize()).observe(canvas); this.resize();
   }
+  // falling towards a country: k from 0 (the planet as it hangs in the poster) to 1 (`to`: { x, y, r, lon, lat })
+  dive(k, to) { this.fall = k > 0 && to ? { k, to } : null; this.draw(); }
   on(name, f) { this.listeners[name] = f; return this; }
 
   _lights() {
@@ -125,10 +126,15 @@ export class Globe {
   }
   draw() {
     if (!this.w) return; const { gl, u, dpr } = this, p = this.place(this.w, this.h), k = 1 - (1 - this.grown) ** 4;
-    this.at = { x: p.x, y: p.y + (1 - k) * p.r * .5, r: p.r * (.82 + .18 * k) };
+    this.at = { x: p.x, y: p.y + (1 - k) * p.r * .5, r: p.r * (.82 + .18 * k) }; let { lon, lat } = this, sun = [-.72, .46, .52];
+    if (this.fall) {
+      const { k: f, to } = this.fall, turn = Math.min(1, f * 1.5), e = turn * turn * (3 - 2 * turn), mix = (a, b, t) => a + (b - a) * t; let d = to.lon - lon; d -= Math.round(d / TAU) * TAU;
+      lon += d * e; lat = mix(lat, to.lat, e); this.at = { x: mix(this.at.x, to.x, e), y: mix(this.at.y, to.y, e), r: Math.exp(mix(Math.log(this.at.r), Math.log(to.r), f)) };
+      sun = [mix(-.72, -.34, f), mix(.46, .5, f), mix(.52, .8, f)];       // morning comes on the way down
+    }
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.uniform2f(u.rect, this.canvas.width, this.canvas.height); gl.uniform2f(u.centre, this.at.x * dpr, this.at.y * dpr); gl.uniform1f(u.radius, this.at.r * dpr);
-    gl.uniform1f(u.lon0, this.lon); gl.uniform1f(u.lat0, this.lat); gl.uniform1f(u.chosen, this.chosen < 0 ? -9 : this.chosen + 1); gl.uniform1f(u.hover, this.hover < 0 ? -9 : this.hover + 1);
+    gl.uniform3f(u.SUN, ...sun); gl.uniform1f(u.lon0, lon); gl.uniform1f(u.lat0, lat); gl.uniform1f(u.chosen, this.chosen < 0 ? -9 : this.chosen + 1); gl.uniform1f(u.hover, this.hover < 0 ? -9 : this.hover + 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   _hands() {

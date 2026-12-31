@@ -17,7 +17,9 @@ export class Viewer {
     this.kept = new Map(); this.loader = new GLTFLoader(); this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     new ResizeObserver(() => this.size()).observe(canvas.parentElement); this.size();
   }
-  size() { const b = this.r.domElement.parentElement.getBoundingClientRect(); if (!b.width) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(b.width, b.height, false); this.cam.aspect = b.width / b.height; this.cam.fov = this.cam.aspect < 1.1 ? 27 : 22; this.cam.updateProjectionMatrix(); this.wake(); }
+  size() { const b = this.r.domElement.parentElement.getBoundingClientRect(); if (!b.width) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(b.width, b.height, false); this.cam.aspect = b.width / b.height; this.cam.fov = this.cam.aspect < 1.1 ? 24 : 18; this.cam.updateProjectionMatrix(); this.wake(); }
+  // p: 0 before the section comes in, 1 when it has gone; the model drives in and the turntable follows the page
+  pose(p) { this.stand.position.x = -5.5 * (1 - Math.min(1, p / .34)) ** 3; this.stand.rotation.y += (p - (this.p ?? p)) * 5; this.p = p; this.wake(); }
   turn(by) { this.stand.rotation.y += by; this.wake(); }
   async show(name) {
     this.want = name;

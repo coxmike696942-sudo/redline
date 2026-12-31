@@ -28,7 +28,7 @@ function totp(secret, at = Date.now()) {
   const h = createHmac('sha1', key).update(count).digest(), o = h[19] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0');
 }
 async function person(name) {
-  const page = await (await browser.createBrowserContext()).newPage(); page.setDefaultTimeout(20000);
+  const page = await (await browser.createBrowserContext()).newPage(); page.setDefaultTimeout(20000); await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   page.on('pageerror', e => { console.log('page error:', e.message); failed = true; });
   return { name, page };
 }

@@ -30,6 +30,7 @@ function player({ done = true, factor = false } = {}) {
 async function open(view, me = player(), { released = true } = {}) {
   const context = await browser.createBrowserContext(), page = await context.newPage(), sent = [];
   await page.setViewport(view);
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);       // no page-change animation in the way of a click
   page.on('pageerror', e => bad.push(e.message));
   await page.setRequestInterception(true);
   page.on('request', r => {
