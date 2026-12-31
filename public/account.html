@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account, Redline</title>
+<meta name="description" content="Your Redline account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16222b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/header.js"></script>
+<script type="module" src="/js/account.js"></script>
+</head>
+<body class="desk">
+<header>
+  <a class="mark" href="/">Redline</a>
+  <nav aria-label="Site">
+    <a class="wide-only" href="/#game">The game</a>
+    <a class="wide-only" href="/#unions">Unions</a>
+    <a class="wide-only" href="/#arsenal">Arsenal</a>
+    <a class="wide-only" href="/#dispatches">Dispatches</a>
+    <a id="door" href="/signin">Sign in</a>
+    <a class="button red" href="/download">Download</a>
+  </nav>
+</header>
+
+<main class="chart">
+  <section class="order pass">
+    <p id="loading" role="status">Opening your account…</p>
+    <div id="pass" hidden>
+      <div class="bearer">
+        <div class="frame"><img id="picture" alt="" referrerpolicy="no-referrer"></div>
+        <div>
+          <h1 id="title"></h1>
+          <dl>
+            <div><dt>Joined</dt><dd id="since"></dd></div>
+            <div><dt>Email</dt><dd id="email"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <form id="profile">
+        <div>
+          <label for="name">Display name</label>
+          <input id="name" required minlength="2" maxlength="32" autocomplete="nickname" spellcheck="false">
+        </div>
+        <div>
+          <label for="avatar">Avatar</label>
+          <select id="avatar"></select>
+        </div>
+        <button id="save" class="red">Save changes</button>
+      </form>
+      <p id="said" role="status"></p>
+      <div class="row end">
+        <button type="button" id="signout">Sign out</button>
+        <button type="button" id="delete" class="plain">Delete account</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="sure" aria-labelledby="sureTitle">
+    <form method="dialog">
+      <h2 id="sureTitle">Delete your account?</h2>
+      <p>Your display name, avatar and sign-in are removed for good. This cannot be undone.</p>
+      <div class="row">
+        <button value="keep" autofocus>Keep account</button>
+        <button value="delete" class="red">Delete account</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+<footer class="slim">
+  <p><a href="/">Redline</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p>
+</footer>
+</body>
+</html>

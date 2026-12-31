@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.firebase/
+shots/
+supabase/.temp/
+supabase/.branches/
+.env*
+.dev.vars*
+.firebaserc
+firebase.json
+.gdignore

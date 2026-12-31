@@ -1,0 +1,13 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "redline",
+
+  // Only what differs from a new project. The Google and Discord secrets are typed into the
+  // Supabase dashboard and never written here.
+  "auth": {
+    "site_url": "https://redline-strategy.pages.dev",
+    "additional_redirect_urls": ["https://redline-strategy.pages.dev/account", "http://localhost:5178/account"],
+    "enable_anonymous_sign_ins": false,
+    "email": { "enabled": false }
+  }
+}

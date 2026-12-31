@@ -1,0 +1,19 @@
+{
+  "name": "redline-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tools/test.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "deploy": "wrangler pages deploy public --project-name redline-strategy --branch main"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0",
+    "wawoff2": "^2.0.1",
+    "wrangler": "^4.177.0"
+  }
+}

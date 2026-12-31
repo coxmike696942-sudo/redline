@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Redline</title>
+<meta name="description" content="Sign in to Redline with Google or Discord.">
+<meta name="theme-color" content="#16222b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/header.js"></script>
+<script type="module" src="/js/signin.js"></script>
+</head>
+<body class="desk">
+<header>
+  <a class="mark" href="/">Redline</a>
+  <nav aria-label="Site">
+    <a class="wide-only" href="/#game">The game</a>
+    <a class="wide-only" href="/#unions">Unions</a>
+    <a class="wide-only" href="/#arsenal">Arsenal</a>
+    <a class="wide-only" href="/#dispatches">Dispatches</a>
+    <a id="door" href="/signin" aria-current="page">Sign in</a>
+    <a class="button red" href="/download">Download</a>
+  </nav>
+</header>
+
+<main class="chart">
+  <section class="order">
+    <h1>Report in</h1>
+    <p class="lead">Use an account you already have. There is no new password to remember.</p>
+    <div class="providers">
+      <button type="button" class="wide" data-provider="google" data-name="Google" disabled>Continue with Google</button>
+      <button type="button" class="wide blue" data-provider="discord" data-name="Discord" disabled>Continue with Discord</button>
+    </div>
+    <p id="said" role="status"></p>
+    <p class="small">Redline receives your name, email address and picture. Only you can see them here. <a href="/privacy">What is kept, and how to delete it</a></p>
+    <noscript><p>Signing in needs JavaScript.</p></noscript>
+  </section>
+</main>
+<footer class="slim">
+  <p><a href="/">Redline</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p>
+</footer>
+</body>
+</html>
