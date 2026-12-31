@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your account, Redline</title>
+<meta name="description" content="Set up your Redline account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b0b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/header.js"></script>
+<script type="module" src="/js/welcome.js"></script>
+</head>
+<body class="side">
+<header>
+  <a class="mark" href="/" aria-label="Redline, front page"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
+  <nav aria-label="Site">
+    <a class="wide-only" href="/#day">The game</a>
+    <a class="wide-only" href="/#friends">Online</a>
+    <a id="door" href="/signin" aria-current="page">Sign in</a>
+    <a class="btn red" href="/download">Download</a>
+  </nav>
+</header>
+<div class="slab" aria-hidden="true"><svg viewBox="28 28 204 200"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></div>
+<main class="sheet">
+  <p id="loading" role="status">One moment…</p>
+  <div id="setup" hidden>
+    <div class="progress" id="progress" role="img"></div>
+
+    <form data-step novalidate>
+      <h1 tabindex="-1">What should we call you?</h1>
+      <div class="field"><label for="ign">Name in the game</label><input id="ign" maxlength="24" autocomplete="nickname" spellcheck="false"><p class="small">Other players see this one. Change it whenever you like.</p></div>
+      <div class="field"><label for="handle">Username</label><input id="handle" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="small" id="handleNote">Yours alone, and it stays the same. Letters, digits and underscores.</p></div>
+      <button class="btn red">Next</button>
+    </form>
+
+    <form data-step hidden novalidate>
+      <h1 tabindex="-1">Add a face to it</h1>
+      <div id="picture"></div>
+      <div class="row"><button class="btn red">Next</button><button type="button" class="link back">Back</button></div>
+    </form>
+
+    <form data-step hidden novalidate>
+      <h1 tabindex="-1">Who gets to see what?</h1>
+      <div id="privacy"></div>
+      <div class="row" style="margin-top:1.6rem"><button class="btn red">Next</button><button type="button" class="link back">Back</button></div>
+    </form>
+
+    <form data-step hidden novalidate>
+      <h1 tabindex="-1">Lock the door</h1>
+      <div id="twostep"></div>
+      <div class="row" style="margin-top:1.6rem"><button class="btn red" id="finish">Skip this and finish</button><button type="button" class="link back">Back</button></div>
+    </form>
+  </div>
+  <p id="said" role="status"></p>
+  <p class="not-you" id="notYou" hidden><span id="as"></span> <button type="button" class="link" id="other">Use another account</button></p>
+</main>
+</body>
+</html>

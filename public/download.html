@@ -4,64 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Redline for Windows</title>
-<meta name="description" content="The Redline installer for Windows, and what your computer needs to run it.">
-<meta name="theme-color" content="#16222b">
+<meta name="description" content="The Redline installer for Windows, and what your computer needs.">
+<meta name="theme-color" content="#0d0b0b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/js/header.js"></script>
 <script type="module" src="/js/download.js"></script>
 </head>
-<body class="desk">
+<body>
 <header>
-  <a class="mark" href="/">Redline</a>
+  <a class="mark" href="/" aria-label="Redline, front page"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
   <nav aria-label="Site">
-    <a class="wide-only" href="/#game">The game</a>
-    <a class="wide-only" href="/#unions">Unions</a>
-    <a class="wide-only" href="/#arsenal">Arsenal</a>
-    <a class="wide-only" href="/#dispatches">Dispatches</a>
+    <a class="wide-only" href="/#day">The game</a>
+    <a class="wide-only" href="/#friends">Online</a>
     <a id="door" href="/signin">Sign in</a>
-    <a class="button red" href="/download" aria-current="page">Download</a>
+    <a class="btn red" href="/download" aria-current="page">Download</a>
   </nav>
 </header>
-
-<main>
-  <div class="chart tall">
-    <section class="order">
-      <h1>Download Redline</h1>
-      <p class="lead">For Windows 10 and 11. You do not need an account to play.</p>
-      <a id="get" class="button red wide" hidden>Download for Windows</a>
-      <p id="state" role="status">Looking up the newest version…</p>
-    </section>
-  </div>
-  <section class="fit">
-    <div>
-      <h2>Putting it on your computer</h2>
+<main class="page">
+  <h1>Get Redline</h1>
+  <p class="lead" style="max-width:36ch;margin-bottom:2rem">For Windows 10 and 11. Playing alone doesn’t need an account.</p>
+  <a id="get" class="btn red" hidden>Download for Windows</a>
+  <p id="state" role="status">Checking for the newest version…</p>
+  <div class="columns">
+    <section>
+      <h2>Installing it</h2>
       <ol class="steps">
-        <li>Run <b>Redline-Setup.exe</b>. It needs no administrator password.</li>
-        <li>Windows may say it does not know the publisher, because the installer is not signed. If you got it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
-        <li>Open Redline from the Start menu and press <b>Play</b>.</li>
+        <li>Run <b>Redline-Setup.exe</b>. It doesn’t need an administrator password.</li>
+        <li>Windows will probably say it doesn’t know who made this, because the installer isn’t signed. If you got it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Open Redline from the Start menu and press <b>Play</b>. It updates itself from then on.</li>
       </ol>
-      <details id="check" hidden>
-        <summary>Check the file you received</summary>
-        <p>Its SHA-256 should be <code id="sum"></code></p>
-      </details>
-    </div>
-    <div>
-      <h2>What it needs</h2>
+      <details id="check" hidden><summary>Check that your file is the real one</summary><p>Its SHA-256 should be <code id="sum"></code></p></details>
+    </section>
+    <section>
+      <h2>What you need</h2>
       <table>
-        <tr><th scope="row">System</th><td>Windows 10 or 11, 64-bit. Tried on Windows 11 only.</td></tr>
-        <tr><th scope="row">Memory</th><td>4 GB. The game itself uses about 600 MB.</td></tr>
+        <tr><th scope="row">System</th><td>Windows 10 or 11, 64-bit. We’ve only tried it on 11.</td></tr>
+        <tr><th scope="row">Memory</th><td>4 GB. The game takes about 600 MB of it.</td></tr>
         <tr><th scope="row">Graphics</th><td>Any card or built-in chip with OpenGL 3.3</td></tr>
-        <tr><th scope="row">Free space</th><td>400 MB once installed</td></tr>
-        <tr><th scope="row">Screen</th><td>Drawn for 1920 × 1080, scales to others</td></tr>
+        <tr><th scope="row">Free space</th><td>400 MB once it’s installed</td></tr>
+        <tr><th scope="row">Screen</th><td>Made for 1920 × 1080, scales to others</td></tr>
         <tr><th scope="row">Internet</th><td>For updates and playing with friends</td></tr>
       </table>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
-<footer class="slim">
-  <p><a href="/">Redline</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p>
-</footer>
+<footer><p class="links"><a href="/">Front page</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p></footer>
 </body>
 </html>

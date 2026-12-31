@@ -4,57 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in to Redline</title>
-<meta name="description" content="Sign in to Redline with Google, Discord or a username.">
-<meta name="theme-color" content="#16222b">
+<meta name="description" content="Sign in with Google, Discord or a username.">
+<meta name="theme-color" content="#0d0b0b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/js/header.js"></script>
 <script type="module" src="/js/signin.js"></script>
 </head>
-<body class="desk">
+<body class="side">
 <header>
-  <a class="mark" href="/">Redline</a>
+  <a class="mark" href="/" aria-label="Redline, front page"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
   <nav aria-label="Site">
-    <a class="wide-only" href="/#game">The game</a>
-    <a class="wide-only" href="/#unions">Unions</a>
-    <a class="wide-only" href="/#arsenal">Arsenal</a>
-    <a class="wide-only" href="/#dispatches">Dispatches</a>
+    <a class="wide-only" href="/#day">The game</a>
+    <a class="wide-only" href="/#friends">Online</a>
     <a id="door" href="/signin" aria-current="page">Sign in</a>
-    <a class="button red" href="/download">Download</a>
+    <a class="btn red" href="/download">Download</a>
   </nav>
 </header>
-
-<main class="chart">
-  <section class="order">
-    <h1>Report in</h1>
-    <p class="lead">Keep a record of your campaigns and a card of your own.</p>
-    <div class="providers">
-      <button type="button" class="wide" data-provider="google" data-name="Google" disabled>Continue with Google</button>
-      <button type="button" class="wide blue" data-provider="discord" data-name="Discord" disabled>Continue with Discord</button>
-      <p id="soon" class="small" hidden>A greyed-out button is not open yet.</p>
+<div class="slab" aria-hidden="true"><svg viewBox="28 28 204 200"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></div>
+<main class="sheet">
+  <div id="first">
+    <h1 id="title">Welcome back</h1>
+    <p id="why" class="lead">Your name, your picture and your record, wherever you play.</p>
+    <div class="stack">
+      <button type="button" class="btn google" data-provider="google" data-name="Google" disabled>Continue with Google</button>
+      <button type="button" class="btn discord" data-provider="discord" data-name="Discord" disabled>Continue with Discord</button>
+      <p id="soon" class="small" hidden>A greyed-out button isn’t open yet.</p>
     </div>
     <form id="form" novalidate>
-      <h2>Or use a username</h2>
+      <h2 class="or">Or use a username</h2>
       <div class="either" role="group" aria-label="What to do">
-        <button type="button" id="modeIn" aria-pressed="true">I have an account</button>
-        <button type="button" id="modeNew" aria-pressed="false">I am new</button>
+        <button type="button" id="modeIn" aria-pressed="true">I have one</button>
+        <button type="button" id="modeNew" aria-pressed="false">I’m new here</button>
       </div>
-      <label for="username">Username</label>
-      <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" maxlength="72">
+      <div class="field"><label for="username">Username</label><input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" maxlength="72"></div>
       <label class="tick"><input id="show" type="checkbox"> Show password</label>
-      <p id="rules" class="small" hidden>3 to 20 letters, digits or underscores, and a password of 8 characters or more. There is no email, so a lost password cannot be sent to you: connect Google or Discord afterwards as a second way in.</p>
-      <button id="go" class="red wide">Sign in</button>
+      <p id="rules" class="small" hidden>Usernames are 3 to 20 letters, digits or underscores, and passwords at least 8 characters. We don’t ask for an email, which also means we can’t send you a new password. Connect Google or Discord later if you want a way back in.</p>
+      <button id="go" class="btn red wide">Sign in</button>
     </form>
-    <p id="said" role="status"></p>
-    <p class="small"><a href="/privacy">What Redline keeps, and how to delete it</a></p>
-    <noscript><p>Signing in needs JavaScript.</p></noscript>
-  </section>
+  </div>
+  <form id="second" hidden novalidate>
+    <h1>One more thing</h1>
+    <p class="lead" id="ask">Open your authenticator app and type the six digits it shows for Redline.</p>
+    <div class="field" id="digitsBox"><label for="digits">Code</label><input id="digits" class="digits" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <div class="field" id="spareBox" hidden><label for="spare">Recovery code</label><input id="spare" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"><p class="small">Using it switches two-step sign-in off, so you can set it up again on your new phone.</p></div>
+    <div class="row"><button class="btn red">Continue</button><button type="button" class="link" id="lost">I lost my phone</button></div>
+    <p class="not-you"><button type="button" class="link" id="other">Use another account</button></p>
+  </form>
+  <p id="said" role="status"></p>
+  <p class="small"><a href="/privacy">What we keep about you</a></p>
+  <noscript><p>Signing in needs JavaScript.</p></noscript>
 </main>
-<footer class="slim">
-  <p><a href="/">Redline</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p>
-</footer>
 </body>
 </html>

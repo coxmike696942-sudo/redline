@@ -4,39 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy, Redline</title>
-<meta name="description" content="What Redline keeps about people who sign in, and how to delete it.">
-<meta name="theme-color" content="#16222b">
+<meta name="description" content="What Redline keeps about you, and how to get rid of it.">
+<meta name="theme-color" content="#0d0b0b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/js/header.js"></script>
 </head>
-<body class="desk">
+<body>
 <header>
-  <a class="mark" href="/">Redline</a>
+  <a class="mark" href="/" aria-label="Redline, front page"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
   <nav aria-label="Site">
-    <a class="wide-only" href="/#game">The game</a>
-    <a class="wide-only" href="/#unions">Unions</a>
-    <a class="wide-only" href="/#arsenal">Arsenal</a>
-    <a class="wide-only" href="/#dispatches">Dispatches</a>
+    <a class="wide-only" href="/#day">The game</a>
+    <a class="wide-only" href="/#friends">Online</a>
     <a id="door" href="/signin">Sign in</a>
-    <a class="button red" href="/download">Download</a>
+    <a class="btn red" href="/download">Download</a>
   </nav>
 </header>
-
-<main class="letter">
+<main class="page text">
   <h1>Privacy</h1>
-  <p>You can read this site, play the campaign and download the game without an account. The site has no advertising and no tracking.</p>
-  <h2>If you sign in</h2>
-  <p>Google or Discord sends your name, email address, account number and a link to your picture. If you choose a username instead, Redline asks for no email address, and your password is stored only in scrambled form. Redline keeps these so that it can recognise you next time, together with your card (name, motto, picture, colours, home country) and the results of campaigns you finish while signed in, newest hundred. Other players cannot see them, and they are not sold or passed on.</p>
-  <p>Your browser stores a sign-in key so you stay signed in. Signing out removes it.</p>
-  <h2>Where it is kept</h2>
-  <p>Accounts are stored by Supabase. The site is served by Cloudflare and the installer by GitHub. Like any web host, they see the address your computer connects from.</p>
-  <h2>Deleting it</h2>
-  <p>Open <a href="/account">your account</a> and choose Delete account. Your account, card and record are removed at once.</p>
+  <p class="lead">You can look around, try the map and download the game without telling us anything. There are no ads and nothing tracks you.</p>
+  <h2>If you make an account</h2>
+  <p>Google or Discord sends us your name, email address, account number and a link to your picture. Pick a username instead and we never ask for an email. Passwords are stored scrambled, so nobody can read yours.</p>
+  <p>On top of that we keep what you give us: your username, your name in the game, picture, motto, colours, home country, privacy choices, who you’ve blocked, and your last hundred campaigns on this site. If you turn on two-step sign-in, we keep the key your authenticator app uses.</p>
+  <h2>What other players see</h2>
+  <p>In an online game, the others see your name. Whoever hosts also gets your username, and your picture and home country unless you’ve switched those off. The host gets the same about you, and you about them. Your email address is never shown to anyone.</p>
+  <p>Your player page is off until you turn it on. Then anyone with the link can see your card and how your campaigns went.</p>
+  <h2>When you play online</h2>
+  <p>The game keeps a key on your computer so you stay signed in. We note when each copy of the game was last used, and which game rooms are open. We don’t store what happens in your games. Players connect to each other directly or through a public relay, so the host, and the relay, can see your internet address.</p>
+  <h2>Where it’s kept</h2>
+  <p>Accounts are at Supabase, this site is served by Cloudflare, and the installer sits on GitHub. Like any web host, they see the address your computer connects from. Your browser stores a key that keeps you signed in until you sign out.</p>
+  <h2>Getting rid of it</h2>
+  <p>Go to <a href="/account#leave">your account</a> and choose Delete my account. Everything above is removed on the spot.</p>
 </main>
-<footer class="slim">
-  <p><a href="/">Redline</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p>
-</footer>
+<footer><p class="links"><a href="/">Front page</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p></footer>
 </body>
 </html>

@@ -6,92 +6,116 @@
 <title>Your account, Redline</title>
 <meta name="description" content="Your Redline account.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#16222b">
+<meta name="theme-color" content="#0d0b0b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/js/header.js"></script>
 <script type="module" src="/js/account.js"></script>
 </head>
-<body class="desk">
+<body>
 <header>
-  <a class="mark" href="/">Redline</a>
+  <a class="mark" href="/" aria-label="Redline, front page"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
   <nav aria-label="Site">
-    <a class="wide-only" href="/#game">The game</a>
-    <a class="wide-only" href="/#unions">Unions</a>
-    <a class="wide-only" href="/#arsenal">Arsenal</a>
-    <a class="wide-only" href="/#dispatches">Dispatches</a>
-    <a id="door" href="/signin">Sign in</a>
-    <a class="button red" href="/download">Download</a>
+    <a class="wide-only" href="/#day">The game</a>
+    <a class="wide-only" href="/#friends">Online</a>
+    <a id="door" href="/signin" aria-current="page">Sign in</a>
+    <a class="btn red" href="/download">Download</a>
   </nav>
 </header>
-
-<main class="chart">
-  <p id="loading" class="order" role="status">Opening your account…</p>
+<main class="page">
+  <p id="loading" role="status">Opening your account…</p>
   <div id="dash" class="dash" hidden>
     <h1 class="unseen">Your account</h1>
     <aside>
-      <canvas id="card" width="1000" height="600" role="img"></canvas>
-      <button type="button" id="picture">Save card as a picture</button>
+      <canvas id="card" class="card" width="1000" height="600" role="img"></canvas>
+      <button type="button" class="link" id="save-card">Save this card as a picture</button>
+      <nav aria-label="Account"><a href="#you">You</a><a href="#record">Record</a><a href="#privacy">Privacy</a><a href="#security">Security</a><a href="#games">Your games</a><a href="#leave">Leave</a></nav>
     </aside>
-
-    <section class="paper">
-      <h2>Your card</h2>
-      <form id="profile">
-        <div><label for="name">Display name</label><input id="name" name="name" required minlength="2" maxlength="32" autocomplete="nickname" spellcheck="false"></div>
+    <div>
+    <section id="you">
+      <h2>You</h2>
+      <form id="profile" class="two" novalidate>
+        <div><label for="name">Name in the game</label><input id="name" name="name" maxlength="32" autocomplete="nickname" spellcheck="false"></div>
+        <div><label for="handle">Username</label><input id="handle" disabled></div>
+        <div class="full" id="picture"></div>
         <div><label for="motto">Motto</label><input id="motto" name="motto" maxlength="60" autocomplete="off"></div>
-        <div><label for="avatar">Picture</label><select id="avatar" name="avatar"></select></div>
-        <div><label for="home">Home country</label><select id="home" name="home"></select><p class="small">The front page starts your campaign with it.</p></div>
-        <fieldset><legend>Colour</legend><div id="colours" class="picks swatches"></div></fieldset>
-        <fieldset><legend>Pattern</legend><div id="patterns" class="picks"></div></fieldset>
-        <div class="row"><button id="save" class="red">Save changes</button><p id="said" role="status"></p></div>
+        <div><label for="home">Home country</label><select id="home" name="home"></select></div>
+        <fieldset><legend>Card colour</legend><div id="colours" class="picks swatches"></div></fieldset>
+        <fieldset><legend>Card pattern</legend><div id="patterns" class="picks"></div></fieldset>
+        <div class="full"><button id="save" class="btn red">Save changes</button><p id="said" role="status"></p></div>
       </form>
     </section>
 
-    <section class="paper">
-      <h2>Service record</h2>
-      <p id="rank" class="grade"></p>
-      <p id="none">No campaigns yet. <a href="/">Fight thirty days on the map</a> while signed in and the result is kept here.</p>
+    <section id="record">
+      <h2>Your record</h2>
+      <p id="rank" class="lead"></p>
+      <p id="none">Nothing here yet. <a href="/#try">Fight thirty days on the front page</a> and the result ends up here.</p>
       <div id="fought" hidden>
         <dl id="facts" class="facts"></dl>
         <div class="scroll"><table>
-          <thead><tr><th scope="col">Nation</th><th scope="col">Gained</th><th scope="col">Held</th><th scope="col">Date</th></tr></thead>
+          <thead><tr><th scope="col">Country</th><th scope="col">Gained</th><th scope="col">Held</th><th scope="col">Date</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
       </div>
     </section>
 
-    <section class="paper">
-      <h2>Signing in</h2>
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <div id="switches"></div>
+      <p id="pageLink" hidden style="margin-top:1rem">Your page: <a id="pageHref"></a></p>
+      <form id="block" class="field" style="margin-top:1.8rem">
+        <label for="blockName">Block somebody</label>
+        <div class="row"><input id="blockName" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Their username" style="flex:1 1 12rem;width:auto"><button class="btn red">Block</button></div>
+        <p class="small">You won’t be able to join each other’s games.</p>
+      </form>
+      <ul id="blocked" class="ways"></ul>
+      <p id="saidPrivacy" role="status"></p>
+    </section>
+
+    <section id="security">
+      <h2>Security</h2>
       <p id="since"></p>
       <ul id="ways" class="ways"></ul>
-      <p id="spare" class="small">A lost password cannot be sent to you. Connect one of these as a second way in.</p>
-      <form id="change" hidden>
-        <div><label for="old">Present password</label><input id="old" type="password" autocomplete="current-password" required></div>
+      <p id="spare" class="small">We can’t send you a new password. Connect one of these and you’ll always have a way back in.</p>
+      <h3 style="margin:2.4rem 0 1rem">Two-step sign-in</h3>
+      <div id="twostep"></div>
+      <form id="change" class="two" style="margin-top:2.4rem" hidden>
+        <h3 class="full">Change your password</h3>
+        <div><label for="old">The one you have now</label><input id="old" type="password" autocomplete="current-password" required></div>
         <div><label for="new">New password</label><input id="new" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
-        <button>Change password</button>
+        <div class="full"><button class="btn red">Change password</button></div>
       </form>
       <p id="saidWays" role="status"></p>
-      <div class="row leave">
-        <button type="button" id="signout">Sign out</button>
-        <button type="button" id="everywhere">Sign out on every device</button>
-        <button type="button" id="delete" class="plain">Delete account</button>
-      </div>
     </section>
+
+    <section id="games">
+      <h2>Your games</h2>
+      <p>Every copy of Redline that’s signed in as you. To add one, open the game and choose Play with friends.</p>
+      <ul id="devices" class="ways"></ul>
+      <p id="saidGames" role="status"></p>
+    </section>
+
+    <section id="leave">
+      <h2>Leave</h2>
+      <div class="row">
+        <button type="button" class="btn red" id="signout">Sign out</button>
+        <button type="button" class="link" id="switch">Use another account</button>
+        <button type="button" class="link" id="everywhere">Sign out everywhere</button>
+        <button type="button" class="link" id="delete">Delete my account</button>
+      </div>
+      <p id="saidLeave" role="status"></p>
+    </section>
+    </div>
   </div>
   <dialog id="sure" aria-labelledby="sureTitle">
     <form method="dialog">
       <h2 id="sureTitle">Delete your account?</h2>
-      <p>Your card, service record and sign-in are removed for good. This cannot be undone.</p>
-      <div class="row">
-        <button value="keep" autofocus>Keep account</button>
-        <button value="delete" class="red">Delete account</button>
-      </div>
+      <p>Your name, picture and record are gone for good, and every game you’re signed in on is signed out. We can’t bring any of it back.</p>
+      <div class="row"><button value="keep" class="btn" autofocus>Keep it</button><button value="delete" class="btn red">Delete it</button></div>
     </form>
   </dialog>
 </main>
-<footer class="slim">
-  <p><a href="/">Redline</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p>
-</footer>
+<footer><p class="links"><a href="/">Front page</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p></footer>
 </body>
 </html>

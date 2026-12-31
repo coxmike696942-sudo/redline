@@ -3,188 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redline, a grand strategy game on the real world map</title>
-<meta name="description" content="226 nations, 1,734 provinces. Take command of any country and fight a thirty-day campaign on the live map.">
+<title>Redline, a strategy game on the real world map</title>
+<meta name="description" content="Run any of 226 countries from January 2026. Spin the globe, pick one, and see what you'd be getting into.">
 <meta property="og:title" content="Redline">
-<meta property="og:description" content="Take command of any country and fight thirty days on the live map.">
-<meta property="og:image" content="/img/social.jpg">
+<meta property="og:description" content="Pick a country. Any country. See what you'd be getting into.">
+<meta property="og:image" content="https://redline-strategy.pages.dev/img/social.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16222b">
+<meta name="theme-color" content="#ff4632">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/RedlineMark.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/js/header.js"></script>
 <script type="module" src="/js/home.js"></script>
 </head>
-<body>
-<a class="skip" href="#game">Skip the map</a>
+<body class="front">
+<a class="skip" href="#yours">Skip the globe</a>
 <header>
-  <a class="mark" href="/">Redline</a>
+  <a class="mark" href="/" aria-label="Redline"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
   <nav aria-label="Site">
-    <a class="wide-only" href="/#game">The game</a>
-    <a class="wide-only" href="/#unions">Unions</a>
-    <a class="wide-only" href="/#arsenal">Arsenal</a>
-    <a class="wide-only" href="/#dispatches">Dispatches</a>
+    <a class="wide-only" href="#try">Try it</a>
+    <a class="wide-only" href="#day">The game</a>
+    <a class="wide-only" href="#friends">Online</a>
     <a id="door" href="/signin">Sign in</a>
-    <a class="button red" href="/download">Download</a>
+    <a class="btn" href="/download">Download</a>
   </nav>
 </header>
 
 <main>
-<section id="top" class="stage" aria-label="World map and campaign">
+<section id="top" class="hero">
+  <h1>Redline</h1>
+  <canvas id="globe" role="img" aria-label="The Earth. Drag to turn it, click a country to choose it."></canvas>
+  <div id="tag" hidden></div>
+  <div class="open">
+    <p class="big">Pick a country.<br>Any country.</p>
+    <p>Redline is a strategy game on the real world map. It starts in January 2026, you’re in charge, and what happens next is on you.</p>
+    <div class="row"><a class="btn" href="/download">Download for Windows</a><a class="btn line" href="#yours">Show me first</a></div>
+  </div>
+  <form id="find">
+    <label for="who">You’re picking</label>
+    <input id="who" list="names" value="Brazil" autocomplete="off" spellcheck="false">
+    <datalist id="names"></datalist>
+    <p id="findNote" role="status">Drag the globe and click a country, or type one.</p>
+  </form>
+</section>
+
+<section id="yours" class="yours">
+  <canvas id="shape" role="img" aria-label=""></canvas>
+  <div>
+    <img id="bigFlag" src="/flags/BRA.webp" alt="" width="120" height="80">
+    <h2 id="yourTitle">So, you’re running Brazil.</h2>
+    <p id="yourFacts" class="lead"></p>
+    <p id="yourBorders" class="lead"></p>
+    <ul id="next" class="flags" aria-label="Neighbours. Choose one to switch to it."></ul>
+  </div>
+</section>
+
+<section id="try" class="stage" aria-label="Thirty days on the map">
   <canvas id="map" aria-label="Map of the world. Drag to move; the buttons at the side zoom."></canvas>
   <canvas id="sheet" aria-hidden="true"></canvas>
-  <p id="loading" role="status">Unfolding the map…</p>
+  <p id="loading" role="status">Loading the map…</p>
   <div id="tip" hidden></div>
-
   <div class="zoom">
     <button type="button" data-zoom="1.6" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
     <button type="button" data-zoom="0.625" aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
   </div>
-
   <div class="orders" id="orders">
     <div id="idle">
-      <h1>Redline</h1>
-      <p class="lead">Grand strategy on the real world. Command any of 226 nations: its army, its laws, its economy.</p>
-      <a class="button red wide" href="/download">Download for Windows</a>
-      <form id="pick">
-        <label for="who">Or fight thirty days here, as</label>
-        <div class="row">
-          <input id="who" list="names" value="Germany" autocomplete="off" spellcheck="false">
-          <button disabled>Take command</button>
-        </div>
-        <datalist id="names"></datalist>
-        <p class="small" id="pickNote">Or click any country on the map.</p>
-      </form>
+      <h2>Want to try a war?</h2>
+      <p>This is a small version of the real thing, right here on the page. You get thirty days. Attack a neighbour, see if it holds, and find out who hits back.</p>
+      <button type="button" id="begin" class="btn red wide" disabled>Start as Brazil</button>
+      <p class="small">Changed your mind? Click another country on the map.</p>
     </div>
-
     <div id="play" hidden>
       <div class="who"><img id="flag" alt="" width="48" height="32"><h2 id="nation" tabindex="-1"></h2></div>
       <dl class="tally">
-        <div><dt>Day</dt><dd><span id="day"></span> of 30</dd></div>
+        <div><dt>Day</dt><dd><span id="dayNow"></span> of 30</dd></div>
         <div><dt>Provinces</dt><dd id="held"></dd></div>
         <div><dt>At war with</dt><dd id="foes"></dd></div>
       </dl>
       <div class="days" aria-hidden="true"><i id="bar"></i></div>
       <div id="act">
         <div id="choices"></div>
-        <p class="small">Or click a province next to your land.</p>
+        <p class="small">You can also click any province touching yours.</p>
       </div>
       <div id="union" hidden>
         <p id="unionText"></p>
-        <button type="button" class="blue" id="proclaim" hidden></button>
+        <button type="button" class="btn brass" id="proclaim" hidden></button>
       </div>
       <p id="said" role="status"></p>
-      <details id="log" hidden><summary>War log</summary><ol id="entries"></ol></details>
+      <details id="log" hidden><summary>What’s happened so far</summary><ol id="entries"></ol></details>
       <div class="row end">
-        <button type="button" class="blue" id="save" hidden>Save the map</button>
-        <button type="button" class="plain" id="quit">Choose another country</button>
+        <button type="button" class="btn brass" id="save" hidden>Save the map</button>
+        <button type="button" class="link" id="quit">Stop and pick another country</button>
       </div>
     </div>
   </div>
 </section>
 
-<section id="game" class="game">
-  <h2>Everything you run</h2>
-  <p class="intro">These are screens from the game. Pick a folder.</p>
-  <div class="folders" id="folders" role="group" aria-label="Screens from the game">
-    <button type="button" data-view="war" data-text="Give divisions their orders on the map. Terrain, supply and generals decide the battles; hold the capital and most of the people and a country surrenders." aria-pressed="true">Front</button>
-    <button type="button" data-view="economy" data-text="Goods with prices, a world market, trade routes, jobs and debt. 48 kinds of building turn ore and grain into an army." aria-pressed="false">Economy</button>
-    <button type="button" data-view="laws" data-text="General laws, and laws that only your nation has. Each one buys something with something else." aria-pressed="false">Laws</button>
-    <button type="button" data-view="focus" data-text="National focuses, special programmes and monuments, picked one at a time and paid for in days." aria-pressed="false">Focus</button>
-    <button type="button" data-view="divisions" data-text="Raise infantry, armour, artillery and more, then watch their strength, morale and readiness." aria-pressed="false">Divisions</button>
-    <button type="button" data-view="diplomacy" data-text="Justify a war goal, offer an alliance, demand tribute, buy what you lack, or make a puppet of a neighbour." aria-pressed="false">Diplomacy</button>
-    <button type="button" data-view="sea" data-text="Build a fleet, wings and missiles. Escort convoys, land troops, or bomb a province before you march in." aria-pressed="false">Sea and air</button>
-  </div>
-  <figure class="folder">
-    <a id="viewLink" href="/img/game-war.webp"><img id="view" src="/img/game-war.webp" width="1600" height="900" loading="lazy" alt="Front, a screen from Redline"></a>
-    <figcaption id="viewText" aria-live="polite">Give divisions their orders on the map. Terrain, supply and generals decide the battles; hold the capital and most of the people and a country surrenders.</figcaption>
-  </figure>
-</section>
-
-<section id="unions" class="unions">
-  <h2>Twelve unions waiting to be proclaimed</h2>
-  <p class="intro">Hold every member’s land and a new name goes on the map, with its own bonuses.</p>
-  <div class="split">
-    <ul id="unionList"></ul>
+<section id="day" class="day">
+  <h2>War is the loud part. This is the rest of the job.</h2>
+  <div class="reel">
+    <div class="verbs" id="verbs" role="group" aria-label="Screens from the game">
+      <button type="button" data-view="economy" data-text="Oil, grain, chips, steel. You dig it up, make it, or buy it from someone you’d rather not depend on." aria-pressed="true">Pay for it all</button>
+      <button type="button" data-view="laws" data-text="Every law helps somebody and annoys somebody else. Some only exist in your country." aria-pressed="false">Pass laws</button>
+      <button type="button" data-view="diplomacy" data-text="Send gifts, ask favours, demand money, or start writing down reasons to invade." aria-pressed="false">Deal with neighbours</button>
+      <button type="button" data-view="divisions" data-text="Infantry, tanks, artillery, rockets. They take time to train, so start before you need them." aria-pressed="false">Raise an army</button>
+      <button type="button" data-view="focus" data-text="Choose what the country works towards. You only get to do one thing at a time." aria-pressed="false">Plan years ahead</button>
+      <button type="button" data-view="sea" data-text="Guard your trade ships, drop paratroopers, or bomb a province before you walk in." aria-pressed="false">Build ships and planes</button>
+      <button type="button" data-view="war" data-text="And when it does come to war, you move every division yourself. Hills, rivers and supply matter more than numbers." aria-pressed="false">Then go to war</button>
+    </div>
     <figure>
-      <canvas id="unionMap" width="900" height="560" role="img" aria-label="Map of the chosen union"></canvas>
-      <figcaption>
-        <h3 id="uName"></h3>
-        <p id="uAbout"></p>
-        <p id="uMods"></p>
-        <ul id="uMembers"></ul>
-        <button type="button" class="red" id="lead" disabled>Lead this union</button>
-      </figcaption>
+      <a id="viewLink" href="/img/game-economy.webp"><img id="view" src="/img/game-economy.webp" width="1600" height="900" loading="lazy" alt="Pay for it all: a screen from Redline"></a>
+      <figcaption id="viewText" aria-live="polite">Oil, grain, chips, steel. You dig it up, make it, or buy it from someone you’d rather not depend on.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="arsenal" class="arsenal">
+  <div class="turntable"><canvas id="model" tabindex="0" role="img" aria-label="3D model. Left and right arrow keys turn it."></canvas><p id="modelNote" role="status"></p></div>
   <div class="rack">
-    <h2>Seventeen armies, each in its own kit</h2>
-    <p class="intro">These are the models from the game. Drag to turn them.</p>
+    <h2>Your army won’t look like theirs</h2>
+    <p id="kitNote">There are seventeen sets of kit in the game. These are the actual models, so go ahead and turn them around.</p>
     <div class="kinds" id="kinds" role="group" aria-label="Unit">
-      <button type="button" data-kind="armor" aria-pressed="true">Armour</button>
-      <button type="button" data-kind="infantry" aria-pressed="false">Infantry</button>
+      <button type="button" data-kind="armor" aria-pressed="true">Tank</button>
+      <button type="button" data-kind="infantry" aria-pressed="false">Soldier</button>
       <button type="button" data-kind="artillery" aria-pressed="false">Artillery</button>
       <button type="button" data-kind="rocket" aria-pressed="false">Rockets</button>
     </div>
-    <label for="camp">Army</label>
+    <label for="camp">Whose kit?</label>
     <select id="camp"></select>
     <div class="kinds" id="others" role="group" aria-label="Ships and aircraft">
       <button type="button" data-model="carrier" aria-pressed="false">Carrier</button>
       <button type="button" data-model="cruiser" aria-pressed="false">Cruiser</button>
       <button type="button" data-model="submarine" aria-pressed="false">Submarine</button>
-      <button type="button" data-model="fighter_west" aria-pressed="false">Western fighter</button>
-      <button type="button" data-model="fighter_east" aria-pressed="false">Eastern fighter</button>
+      <button type="button" data-model="fighter_west" aria-pressed="false">Western jet</button>
+      <button type="button" data-model="fighter_east" aria-pressed="false">Eastern jet</button>
       <button type="button" data-model="bomber_west" aria-pressed="false">Bomber</button>
     </div>
   </div>
-  <div class="turntable">
-    <canvas id="model" tabindex="0" role="img" aria-label="3D model. Left and right arrow keys turn it."></canvas>
-    <p id="modelNote" role="status"></p>
-  </div>
 </section>
 
-<section id="dispatches" class="dispatches">
-  <h2>Something lands on your desk</h2>
-  <p class="intro">Events arrive while you govern. Each answer has a price. Try a few.</p>
-  <article class="slip" aria-live="polite">
-    <p class="from" id="evFrom"></p>
-    <h3 id="evTitle">Waiting for the wire…</h3>
+<section id="unions" class="unions">
+  <div class="top">
+    <h2>Twelve countries that don’t exist yet</h2>
+    <p id="unionNote">Take all the land one of these needs and you can declare it. Your name on the map changes for good.</p>
+  </div>
+  <ul id="unionList"></ul>
+  <figure>
+    <canvas id="unionMap" width="1000" height="640" role="img" aria-label="Map of the chosen union"></canvas>
+    <figcaption>
+      <h3 id="uName"></h3>
+      <p id="uAbout"></p>
+      <p id="uMods"></p>
+      <ul id="uMembers" class="flags"></ul>
+      <button type="button" class="btn red" id="lead" disabled>Try to build it</button>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="desk" class="desk-event">
+  <h2>Oh, and this just came in.</h2>
+  <article aria-live="polite">
+    <p id="evFrom"></p>
+    <h3 id="evTitle">Fetching the morning’s problems…</h3>
     <p id="evBody"></p>
     <div id="evChoices"></div>
     <p id="evResult"></p>
-    <button type="button" class="plain" id="evNext" hidden>Read the next dispatch</button>
+    <button type="button" class="link" id="evNext" hidden>What else is on the desk?</button>
   </article>
 </section>
 
-<section class="call">
+<section id="friends" class="friends">
+  <h2>It’s better with people you know</h2>
   <div>
-    <h2>The whole world, from 1 January 2026</h2>
-    <p>Play alone, or let one friend host the world while the rest send their orders to it. Redline is still in development, so expect it to change.</p>
-    <a class="button" href="/download">Download for Windows</a>
+    <p>One of you hosts and gets a code. Up to eight friends type it in, and everybody takes a country. There’s no server to rent. When somebody leaves, the computer runs their country until the game ends.</p>
+    <p>You need an account to play online, so people can see who just invaded them. Sign in with Google or Discord, or make up a username. Playing alone never asks for one.</p>
+    <a class="btn" href="/signin?new">Make an account</a>
   </div>
-  <img src="/img/globe.webp" width="900" height="900" loading="lazy" alt="The Earth as drawn on Redline’s title screen">
+</section>
+
+<section class="call">
+  <h2>It’s 1 January 2026.<br>Where do you start?</h2>
+  <p>Redline runs on Windows 10 and 11. It’s still being worked on, so expect things to change.</p>
+  <a class="btn" href="/download">Download for Windows</a>
+  <p class="giant" aria-hidden="true">Redline</p>
 </section>
 </main>
 
 <footer id="credits">
-  <h2>Credits</h2>
-  <p>Map data from <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain), including its view of disputed borders. Imagery from NASA Blue Marble (public domain). Relief by Tom Patterson, <a href="https://www.shadedrelief.com">shadedrelief.com</a> (public domain).</p>
-  <p>Icons in the game by the <a href="https://game-icons.net">game-icons.net</a> authors, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Fonts: Big Shoulders Display, Marcellus, Barlow and Barlow Condensed, <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>. 3D drawing by <a href="https://threejs.org">three.js</a> (MIT).</p>
-  <p><a href="/privacy">Privacy</a></p>
-  <p>Population and GDP come from Natural Earth. Balance numbers are invented for play.</p>
-  <details>
-    <summary>Flags from flag-icons, MIT licence</summary>
-    <p>Copyright (c) 2013 Panayiotis Lipiridis</p>
-    <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-    <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-  </details>
+  <div>
+    <h2>Credits</h2>
+    <p>Map data from <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain), including its view of disputed borders. Imagery from NASA Blue Marble (public domain). Relief by Tom Patterson, <a href="https://www.shadedrelief.com">shadedrelief.com</a> (public domain).</p>
+    <p>Icons in the game by the <a href="https://game-icons.net">game-icons.net</a> authors, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Fonts: Big Shoulders Display, Marcellus, Barlow and Barlow Condensed, <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>. 3D drawing by <a href="https://threejs.org">three.js</a> (MIT).</p>
+    <p>Population and GDP come from Natural Earth. The numbers that make the game fair are made up.</p>
+    <details>
+      <summary>Flags from flag-icons, MIT licence</summary>
+      <p>Copyright (c) 2013 Panayiotis Lipiridis</p>
+      <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+      <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+      <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+    </details>
+  </div>
+  <p class="links"><a href="/download">Download</a> <a href="/signin">Sign in</a> <a href="/privacy">Privacy</a></p>
 </footer>
-<noscript><p class="noscript">This page needs JavaScript to draw the map.</p></noscript>
+<noscript><p class="noscript">The globe and the map need JavaScript.</p></noscript>
 </body>
 </html>

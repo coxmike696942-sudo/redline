@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Redline player</title>
+<meta name="description" content="A player’s card and record.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b0b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/BigShouldersDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/header.js"></script>
+<script type="module" src="/js/player.js"></script>
+</head>
+<body>
+<header>
+  <a class="mark" href="/" aria-label="Redline, front page"><svg viewBox="28 28 204 200" aria-hidden="true"><path d="M32 32H96V224H32ZM112 32H176L224 80V128L192 160L228 224H164L112 136V128H152L168 112V96L152 80H112Z"/></svg></a>
+  <nav aria-label="Site">
+    <a class="wide-only" href="/#day">The game</a>
+    <a class="wide-only" href="/#friends">Online</a>
+    <a id="door" href="/signin">Sign in</a>
+    <a class="btn red" href="/download">Download</a>
+  </nav>
+</header>
+<main class="page">
+  <p id="loading" role="status">Looking them up…</p>
+  <div id="show" class="dash" hidden>
+    <aside><canvas id="card" class="card" width="1000" height="600" role="img"></canvas></aside>
+    <div><h1 id="name"></h1><p class="lead" id="handle"></p><dl id="facts" class="facts"></dl></div>
+  </div>
+</main>
+<footer><p class="links"><a href="/">Front page</a> <a href="/download">Download</a> <a href="/privacy">Privacy</a> <a href="/#credits">Credits</a></p></footer>
+</body>
+</html>

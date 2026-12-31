@@ -1,5 +1,5 @@
 // The player's card, drawn on a canvas: the same picture is shown on the account page and saved as a file.
-export const COLOURS = { red: '#c22718', blue: '#2250a0', ink: '#16222b', forest: '#2c5a3a', ochre: '#8a5c0c', plum: '#5d2f63', teal: '#1b666e', slate: '#4a5a66' };
+export const COLOURS = { red: '#d2321f', blue: '#2250a0', ink: '#16222b', forest: '#2c5a3a', ochre: '#8a5c0c', plum: '#5d2f63', teal: '#1b666e', slate: '#4a5a66' };
 export const PATTERNS = { contours: 'Contours', grid: 'Grid', stripes: 'Stripes', rays: 'Rays', plain: 'Plain' };
 const RANKS = [[0, 'Recruit'], [10, 'Lieutenant'], [40, 'Captain'], [100, 'Major'], [250, 'Colonel'], [500, 'General'], [1000, 'Marshal']];
 
@@ -30,7 +30,7 @@ function line(g, text, font, size, x, y, room) {
 
 export async function draw(canvas, { name, motto, colour, pattern, country, rankName, picture, isFlag }) {
   const w = canvas.width = 1000, h = canvas.height = 600, g = canvas.getContext('2d');
-  await Promise.all(['900 40px "Big Shoulders Display"', '700 40px "Big Shoulders Display"', '40px Marcellus', '600 40px "Barlow Condensed"'].map(f => document.fonts.load(f)));
+  await Promise.all(['900 40px "Big Shoulders Display"', '700 40px "Big Shoulders Display"', '600 40px "Barlow Condensed"'].map(f => document.fonts.load(f)));
   g.fillStyle = COLOURS[colour] || COLOURS.red; g.fillRect(0, 0, w, h);
   ground(g, w, h, pattern);
   const box = [60, 60, 230, 230];
@@ -44,6 +44,6 @@ export async function draw(canvas, { name, motto, colour, pattern, country, rank
   line(g, rankName, '700 $px "Big Shoulders Display"', 58, 330, 122, 600);
   if (country) line(g, country, '600 $px "Barlow Condensed"', 38, 330, 172, 600);
   line(g, name, '900 $px "Big Shoulders Display"', 132, 56, 446, 888);
-  if (motto) line(g, motto, '$px Marcellus', 40, 60, 512, 880);
+  if (motto) line(g, motto, '600 $px "Barlow Condensed"', 40, 60, 512, 880);
   canvas.setAttribute('aria-label', `Your card: ${name}, ${rankName}${country ? ', ' + country : ''}${motto ? '. ' + motto : ''}`);
 }

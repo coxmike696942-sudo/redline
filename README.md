@@ -4,7 +4,7 @@ Plain HTML, CSS and JavaScript. There is no build step: change a file in `public
 
 - `public/*.html`: the pages. `public/style.css`: all the styling; colours are at the top.
 - `public/js/config.js`: the site's settings. Only public values belong there.
-- `public/js/`: `home.js`, `map.js`, `campaign.js` and `viewer.js` run the front page; `signin.js`, `account.js` and `download.js` run the page of the same name.
+- `public/js/`: `home.js`, `globe.js`, `map.js`, `campaign.js` and `viewer.js` run the front page; every other page has a script of its own name. `session.js` decides where someone goes after signing in; `parts.js` holds what setup and account share.
 - `public/vendor/`: three.js and supabase-js, not edited by hand (`npm run vendor`).
 - `supabase/`: the database table, its access rules and the sign-in settings.
 

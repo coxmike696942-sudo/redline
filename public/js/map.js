@@ -37,28 +37,29 @@ void main(){
   float far = texture(relief, vec2(p.x / ${W}., p.y / ${H}.)).r;
   bool red = false;
   for (int i = 0; i < 4; i++) red = red || (own >= 0. && abs(m[i].x * 255. + m[i].y * 65280. - own) < .5);
-  vec3 ink = vec3(.086, .133, .169), pencil = vec3(.81, .165, .11);
+  vec3 ink = vec3(.03, .02, .02), pencil = vec3(1., .275, .196);
+  bool ours = own >= 0. && abs(m[best].x * 255. + m[best].y * 65280. - own) < .5;
   vec3 col;
   if (id[best] == 0) {
-    col = mix(vec3(.50, .66, .70), vec3(.75, .845, .85), smoothstep(.2, .62, far));
+    col = mix(vec3(.022, .045, .06), vec3(.075, .15, .18), smoothstep(.2, .62, far));
   } else {
-    col = c[best].rgb * vec3(.97, .98, .94);
-    col = mix(vec3(.93, .94, .89), col, .62);
-    col *= .58 + far * .84;
+    col = c[best].rgb; float grey = dot(col, vec3(.33));
+    col = mix(vec3(grey), col, ours ? 1. : .6) * (ours ? .95 : .56);
+    col *= .30 + far * 1.35;
     if (float(id[best]) == hover) col = mix(col, vec3(1.), .28);
     if (m[best].z > .25) {                          // taken or claimed land: pencil hatching
       float h = abs(fract((px.x + px.y) / (7. * dpr)) - .5) * 7. * dpr;
-      vec3 tone = m[best].z > .75 ? pencil : vec3(.13, .31, .63);
+      vec3 tone = m[best].z > .75 ? pencil : vec3(.45, .68, 1.);
       col = mix(col, tone, (1. - smoothstep(.45 * dpr, 1.1 * dpr, h)) * .75);
     }
     col = mix(col, ink, (1. - smoothstep(0., .8 * dpr, inner)) * (topProv < .999 ? 1. : 0.) * smoothstep(.55, 2., zoom / dpr) * .34);
   }
   if (top < .999) {
-    float thick = (red ? 1.7 : .75) * dpr;
+    float thick = (red ? 2.3 : .8) * dpr;
     float a = 1. - smoothstep(thick * .55, thick * .55 + dpr, edge);
     col = mix(col, red ? pencil : ink, a * (red ? 1. : id[best] == 0 ? .5 : .8));
   }
-  if (p.y < 0. || p.y > ${H}.) col = vec3(.875, .902, .875);
+  if (p.y < 0. || p.y > ${H}.) col = vec3(.02, .035, .045);
   o = vec4(col, 1.);
 }`;
 
@@ -262,8 +263,8 @@ export class WarMap {
       if (size < 9.5) continue;
       g.font = `${size}px Marcellus, serif`; const gap = size * .16; if ('letterSpacing' in g) g.letterSpacing = gap + 'px';
       const w = g.measureText(word).width; if (!free([x - w / 2, y - size * .6, x + w / 2, y + size * .6])) continue;
-      g.lineWidth = Math.max(2.5, size * .14); g.strokeStyle = 'rgba(238,241,232,.72)'; g.strokeText(word, x + gap / 2, y);
-      g.fillStyle = l.o === this.own ? '#a51f14' : '#16222b'; g.fillText(word, x + gap / 2, y);
+      g.lineWidth = Math.max(2.5, size * .14); g.strokeStyle = 'rgba(8,6,6,.6)'; g.strokeText(word, x + gap / 2, y);
+      g.fillStyle = l.o === this.own ? '#fff' : '#e9e0d2'; g.fillText(word, x + gap / 2, y);
     }
     if ('letterSpacing' in g) g.letterSpacing = '0px';
     if (z < 1.5) return;
@@ -273,7 +274,7 @@ export class WarMap {
       if (pop < least && !(cap && z > 2.4)) continue;
       const [x, y] = this.toScreen(cx, cy); if (x < 0 || y < 0 || x > this.w || y > this.h) continue;
       const w = g.measureText(name).width; if (!free([x - 5, y - 8, x + w + 9, y + 8])) continue;
-      g.fillStyle = '#16222b'; g.strokeStyle = 'rgba(238,241,232,.85)'; g.beginPath();
+      g.fillStyle = cap ? '#e8c181' : '#f3ece0'; g.strokeStyle = 'rgba(8,6,6,.8)'; g.beginPath();
       if (cap) g.rect(x - 3.5, y - 3.5, 7, 7); else g.arc(x, y, 2.6, 0, 7);
       g.stroke(); g.fill(); g.strokeText(name, x + 8, y); g.fillText(name, x + 8, y);
     }
@@ -292,7 +293,7 @@ export class WarMap {
     const [bx, by] = L[L.length - 1], [cx, cy] = R[0], hw = wide * 1.5, mx = (bx + cx) / 2, my = (by + cy) / 2;
     g.beginPath(); L.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p)));
     g.lineTo(mx - dir[1] * hw, my + dir[0] * hw); g.lineTo(...tip); g.lineTo(mx + dir[1] * hw, my - dir[0] * hw); R.forEach(p => g.lineTo(...p)); g.closePath();
-    const tone = a.blue ? '34,80,160' : '207,42,28'; g.fillStyle = `rgba(${tone},.42)`; g.strokeStyle = `rgba(${tone},.95)`; g.lineWidth = 2; g.fill(); g.stroke();
+    const tone = a.blue ? '115,173,255' : '255,70,50'; g.fillStyle = `rgba(${tone},.42)`; g.strokeStyle = `rgba(${tone},.95)`; g.lineWidth = 2; g.fill(); g.stroke();
   }
 
   _hands() {

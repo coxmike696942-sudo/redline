@@ -1,10 +1,10 @@
 // The turntable for the game's own vehicle and soldier models.
-import { ACESFilmicToneMapping, AmbientLight, Box3, Color, DirectionalLight, Group, HemisphereLight, Mesh, CircleGeometry, PCFSoftShadowMap, PerspectiveCamera, Scene, ShadowMaterial, SRGBColorSpace, Vector3, WebGLRenderer, GLTFLoader, OrbitControls } from '../vendor/three.js';
+import { ACESFilmicToneMapping, AmbientLight, Box3, Color, DirectionalLight, Group, HemisphereLight, Mesh, CircleGeometry, PCFShadowMap, PerspectiveCamera, Scene, ShadowMaterial, SRGBColorSpace, Vector3, WebGLRenderer, GLTFLoader, OrbitControls } from '../vendor/three.js';
 
 export class Viewer {
   constructor(canvas) {
     const r = this.r = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-    r.outputColorSpace = SRGBColorSpace; r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.35; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
+    r.outputColorSpace = SRGBColorSpace; r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.35; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
     this.scene = new Scene(); this.cam = new PerspectiveCamera(28, 1, .1, 100); this.cam.position.set(4.6, 2.5, 5.4);
     this.scene.add(new HemisphereLight(new Color('#f4f7ea'), new Color('#4d5938'), 2.4), new AmbientLight('#ffffff', .4));
     const sun = new DirectionalLight('#fff3da', 4.2); sun.position.set(-4, 6, 3.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5;
@@ -17,7 +17,7 @@ export class Viewer {
     this.kept = new Map(); this.loader = new GLTFLoader(); this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     new ResizeObserver(() => this.size()).observe(canvas.parentElement); this.size();
   }
-  size() { const b = this.r.domElement.parentElement.getBoundingClientRect(); if (!b.width) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(b.width, b.height, false); this.cam.aspect = b.width / b.height; this.cam.fov = this.cam.aspect < 1.1 ? 36 : 28; this.cam.updateProjectionMatrix(); this.wake(); }
+  size() { const b = this.r.domElement.parentElement.getBoundingClientRect(); if (!b.width) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(b.width, b.height, false); this.cam.aspect = b.width / b.height; this.cam.fov = this.cam.aspect < 1.1 ? 27 : 22; this.cam.updateProjectionMatrix(); this.wake(); }
   turn(by) { this.stand.rotation.y += by; this.wake(); }
   async show(name) {
     this.want = name;
